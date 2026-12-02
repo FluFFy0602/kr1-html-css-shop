@@ -2,249 +2,203 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог учебного интернет-магазина: смартфоны, ноутбуки, планшеты, наушники и аксессуары.">
-  <title>Каталог товаров — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог Орбита Маркет: смартфоны, ноутбуки, планшеты, наушники и аксессуары. Фильтр по категориям и цене, сортировка и избранное.">
+  <meta name="theme-color" content="#0A1A34">
+  <title>Каталог — Орбита Маркет</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="images/products/nova-pro-max-480.webp 480w, images/products/nova-pro-max-800.webp 800w" imagesizes="(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)">  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/features.css">
+  <!-- Apply the theme before first paint so the page doesn't flash a light background -->
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-        </ul>
-      </nav>
+    <div class="site-header__bar">
+      <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
+      <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
     </div>
-  </header>
-
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__head">
+        <span class="logo">Меню</span>
+        <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
+      </div>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
+        <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
+      </ul>
+      <p class="site-nav__group" id="nav-home-sections">На главной</p>
+      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
+        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
+        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
+      </ul>
+      <div class="site-nav__rail">
+        <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
+        <button class="rail-button" type="button" data-hotkeys><span class="ico ico-keyboard" aria-hidden="true"></span>Горячие клавиши</button>
+      </div>
     </nav>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
 
-    <section class="section">
-      <h1>Каталог товаров</h1>
-      <p>
-        Смартфоны, ноутбуки, планшеты, наушники и аксессуары.
-        Слева расположены фильтры, справа — список товаров.
-      </p>
-    </section>
+  <div class="page">
+    <main class="content content--dynamic" id="main" tabindex="-1">
+      <div class="page-head">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Каталог</span></li>
+          </ol>
+        </nav>
+        <h1 id="catalog-title">Каталог товаров</h1>
+        <p class="page-head__lead">Смартфоны, ноутбуки, планшеты, наушники и аксессуары. Отметьте понравившееся сердечком — товар попадёт в избранное.</p>
+      </div>
 
-    <section class="catalog-layout">
-      <aside class="catalog-filters">
-        <h2 class="catalog-filters__title">Фильтры</h2>
+      <div class="catalog-layout">
+        <aside class="card catalog-filters" aria-labelledby="filters-title">
+          <button class="catalog-filters__toggle" type="button" aria-expanded="false" aria-controls="filters-body"><span class="ico ico-filter" aria-hidden="true"></span>Фильтры</button>
+          <h2 class="catalog-filters__title" id="filters-title">Фильтры</h2>
+          <div class="catalog-filters__body" id="filters-body">
+            <form class="filters-form" id="filters-form" action="#" method="get">
+              <fieldset class="filters-form__group">
+                <legend class="filters-form__legend">Категория</legend>
+                <label class="filters-form__check"><input type="checkbox" name="category" value="Смартфоны">Смартфоны</label>
+                <label class="filters-form__check"><input type="checkbox" name="category" value="Ноутбуки">Ноутбуки</label>
+                <label class="filters-form__check"><input type="checkbox" name="category" value="Планшеты">Планшеты</label>
+                <label class="filters-form__check"><input type="checkbox" name="category" value="Наушники">Наушники</label>
+                <label class="filters-form__check"><input type="checkbox" name="category" value="Аксессуары">Аксессуары</label>
+              </fieldset>
+              <fieldset class="filters-form__group">
+                <legend class="filters-form__legend">Цена, руб.</legend>
+                <div class="filters-form__range">
+                  <div>
+                    <label class="filters-form__label" for="price-from">От</label>
+                    <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" step="500" inputmode="numeric" placeholder="0">
+                  </div>
+                  <div>
+                    <label class="filters-form__label" for="price-to">До</label>
+                    <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" step="500" inputmode="numeric" placeholder="100 000">
+                  </div>
+                </div>
+              </fieldset>
+              <label class="filters-form__check"><input type="checkbox" name="favorites" value="1">Только избранное</label>
+              <button class="button button--primary" type="submit">Применить</button>
+              <button class="button button--secondary" type="reset">Сбросить</button>
+            </form>
+          </div>
+        </aside>
 
-        <form class="filters-form" action="#" method="get">
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Категория</legend>
+        <section class="catalog-products" aria-labelledby="catalog-list-title">
+          <div class="catalog-products__head">
+            <div>
+              <h2 class="catalog-products__title" id="catalog-list-title">Список товаров</h2>
+              <p class="catalog-products__count" id="catalog-count" aria-live="polite">Загрузка товаров…</p>
+            </div>
+            <div class="catalog-toolbar">
+              <label class="catalog-toolbar__label" for="catalog-sort">Сортировка</label>
+              <select class="order-form__select" id="catalog-sort">
+                <option value="popular">Сначала с высоким рейтингом</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title">По названию</option>
+              </select>
+            </div>
+          </div>
+          <ul class="products-grid" id="catalog-grid"></ul>
+          <nav class="pagination" id="catalog-pagination" aria-label="Страницы каталога"></nav>
+        </section>
+      </div>
+    </main>
 
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="smartphones">
-              Смартфоны
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="laptops">
-              Ноутбуки
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="tablets">
-              Планшеты
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="headphones">
-              Наушники
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="accessories">
-              Аксессуары
-            </label>
-          </fieldset>
-
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Цена, руб.</legend>
-
-            <label class="filters-form__label" for="price-from">От</label>
-            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-            <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="100000">
-          </fieldset>
-
-          <button class="button button--primary" type="submit">Применить</button>
-        </form>
-      </aside>
-
-      <section class="catalog-products">
-        <h2>Список товаров</h2>
-
-        <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/smartphone.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Смартфоны</p>
-            <h3 class="product-card__title">Смартфон Nova X5</h3>
-            <p class="product-card__description">AMOLED 6,7", 128 ГБ памяти, тройная камера 50 Мп.</p>
-            <p class="product-card__price">Цена: 29&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=nova-x5">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <span class="product-card__badge">Новинка</span>
-            <img class="product-card__image" src="images/headphones.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Наушники</p>
-            <h3 class="product-card__title">Наушники Aura Buds</h3>
-            <p class="product-card__description">Беспроводные, шумоподавление, до 30 часов работы с кейсом.</p>
-            <p class="product-card__price">Цена: 5&nbsp;490 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=aura-buds">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <img class="product-card__image" src="images/laptop.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Ноутбуки</p>
-            <h3 class="product-card__title">Ноутбук Vector 14</h3>
-            <p class="product-card__description">14" IPS, 16 ГБ памяти, SSD 512 ГБ, вес 1,4 кг.</p>
-            <p class="product-card__price">Цена: 49&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=vector-14">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="images/smartphone.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Смартфоны</p>
-            <h3 class="product-card__title">Смартфон Nova Lite</h3>
-            <p class="product-card__description">IPS 6,5", 64 ГБ памяти, аккумулятор 5000 мА·ч.</p>
-            <p class="product-card__price">Цена: 12&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=nova-lite">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/laptop.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Ноутбуки</p>
-            <h3 class="product-card__title">Игровой ноутбук Forge 16</h3>
-            <p class="product-card__description">16" 165 Гц, 32 ГБ памяти, дискретная видеокарта.</p>
-            <p class="product-card__price">Цена: 89&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=forge-16">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--unavailable">
-            <span class="product-card__badge">Нет в наличии</span>
-            <img class="product-card__image" src="images/headphones.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Наушники</p>
-            <h3 class="product-card__title">Наушники Studio Pro</h3>
-            <p class="product-card__description">Накладные, закрытые, складная конструкция, до 40 часов.</p>
-            <p class="product-card__price">Цена: 7&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=studio-pro">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="images/accessory.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Аксессуары</p>
-            <h3 class="product-card__title">Колонка Boom Mini</h3>
-            <p class="product-card__description">Портативная, 10 Вт, защита IP67, до 12 часов.</p>
-            <p class="product-card__price">Цена: 3&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=boom-mini">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <span class="product-card__badge">Новинка</span>
-            <img class="product-card__image" src="images/accessory.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Аксессуары</p>
-            <h3 class="product-card__title">Умные часы Pulse 2</h3>
-            <p class="product-card__description">AMOLED, пульс, GPS, до 14 дней без подзарядки.</p>
-            <p class="product-card__price">Цена: 8&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=pulse-2">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <img class="product-card__image" src="images/accessory.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Аксессуары</p>
-            <h3 class="product-card__title">Power Bank Charge 20000</h3>
-            <p class="product-card__description">20 000 мА·ч, быстрая зарядка до 65 Вт, два порта USB-C.</p>
-            <p class="product-card__price">Цена: 2&nbsp;490 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=charge-20000">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/smartphone.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Смартфоны</p>
-            <h3 class="product-card__title">Смартфон Nova Pro Max</h3>
-            <p class="product-card__description">AMOLED 6,9", 256 ГБ памяти, камера 200 Мп.</p>
-            <p class="product-card__price">Цена: 59&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=nova-pro-max">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="images/laptop.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Ноутбуки</p>
-            <h3 class="product-card__title">Ноутбук Slim Air 13</h3>
-            <p class="product-card__description">13,3" OLED, вес 1,1 кг, до 18 часов работы.</p>
-            <p class="product-card__price">Цена: 64&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=slim-air-13">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--unavailable">
-            <span class="product-card__badge">Нет в наличии</span>
-            <img class="product-card__image" src="images/headphones.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Наушники</p>
-            <h3 class="product-card__title">Наушники Tiny Buds</h3>
-            <p class="product-card__description">Компактные вкладыши, кейс на 24 часа, защита IPX5.</p>
-            <p class="product-card__price">Цена: 2&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=tiny-buds">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="images/accessory.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Аксессуары</p>
-            <h3 class="product-card__title">Чехол-книжка для Nova X5</h3>
-            <p class="product-card__description">Экокожа, кармашек для карты, функция подставки.</p>
-            <p class="product-card__price">Цена: 990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=case-nova-x5">Подробнее</a>
-          </article>
-
-          <article class="product-card">
-            <span class="product-card__badge">Новинка</span>
-            <img class="product-card__image" src="images/accessory.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Аксессуары</p>
-            <h3 class="product-card__title">Мышь Glide</h3>
-            <p class="product-card__description">Беспроводная, Bluetooth и 2,4 ГГц, до 9 месяцев от батарейки.</p>
-            <p class="product-card__price">Цена: 1&nbsp;490 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=glide-mouse">Подробнее</a>
-          </article>
-
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/tablet.svg" alt="" width="320" height="200" loading="lazy">
-            <p class="product-card__category">Планшеты</p>
-            <h3 class="product-card__title">Планшет Tab 10</h3>
-            <p class="product-card__description">IPS 10,4", 64 ГБ памяти, четыре динамика.</p>
-            <p class="product-card__price">Цена: 17&nbsp;990 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?id=tab-10">Подробнее</a>
-          </article>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
+          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
         </div>
-      </section>
-    </section>
-  </main>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="site-footer__title">Связаться</h2>
+          <ul class="site-footer__list">
+            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          </ul>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden><span class="ico ico-check" aria-hidden="true"></span><span class="success-message__text">Готово!</span></p>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="order-dialog__header">
+      <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+      <button class="order-dialog__close" type="button" aria-label="Закрыть окно" data-close-dialog><span class="ico ico-close" aria-hidden="true"></span></button>
+    </div>
+    <p class="order-dialog__product" id="order-dialog-product" hidden></p>
+    <form class="order-form" id="order-form" action="#" method="post" novalidate data-validate data-success="Заявка отправлена! Мы свяжемся с вами в ближайшее время.">
+      <input id="selected-product" name="product" type="hidden">
+      <p class="order-form__note">Поля со звёздочкой <span class="order-form__required" aria-hidden="true">*</span> обязательны.</p>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Как к вам обращаться" minlength="2" autocomplete="given-name" required>
+      </div>
+      <div class="order-form__row">
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="name@example.ru" autocomplete="email" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" autocomplete="tel" maxlength="18" required>
+        </div>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-topic">Тема заявки <span class="order-form__required" aria-hidden="true">*</span></label>
+        <select class="order-form__select" id="order-topic" name="topic" required>
+          <option value="">Выберите тему</option>
+          <option value="product">Заказ товара</option>
+          <option value="consultation">Консультация</option>
+          <option value="delivery">Доставка</option>
+        </select>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__agreement" for="order-agreement">
+          <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
+          <span>Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span></span>
+        </label>
+      </div>
+      <div class="order-form__actions">
+        <button class="button button--secondary" type="button" data-close-dialog>Закрыть</button>
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

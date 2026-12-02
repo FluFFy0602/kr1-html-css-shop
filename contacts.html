@@ -2,60 +2,142 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация учебного интернет-магазина.">
-  <title>Контакты — Учебный интернет-магазин</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Контакты Орбита Маркет: телефон, e-mail, адрес, часы работы и форма обратной связи.">
+  <meta name="theme-color" content="#0A1A34">
+  <title>Контакты — Орбита Маркет</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/features.css">
+  <!-- Apply the theme before first paint so the page doesn't flash a light background -->
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-        </ul>
-      </nav>
+    <div class="site-header__bar">
+      <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
+      <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
     </div>
-  </header>
-
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Контакты</span>
-    </nav>
-
-    <section class="section">
-      <h1>Контакты</h1>
-      <p>
-        Здесь размещается контактная информация учебного интернет-магазина.
-      </p>
-      <ul>
-        <li>Телефон: +7 (900) 000-00-00</li>
-        <li>E-mail: info@example.com</li>
-        <li>Адрес: г. Москва, учебный проект</li>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__head">
+        <span class="logo">Меню</span>
+        <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
+      </div>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
       </ul>
-    </section>
+      <p class="site-nav__group" id="nav-home-sections">На главной</p>
+      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
+        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
+        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
+      </ul>
+      <div class="site-nav__rail">
+        <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
+        <button class="rail-button" type="button" data-hotkeys><span class="ico ico-keyboard" aria-hidden="true"></span>Горячие клавиши</button>
+      </div>
+    </nav>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
 
-    <section class="section" id="feedback">
-      <h2>Обратная связь</h2>
-      <p>
-        Оставьте заявку на отдельной странице или нажмите «Заказать» в карточке товара.
-      </p>
-      <a class="button button--primary" href="order.html">Перейти к форме</a>
-    </section>
-  </main>
+  <div class="page">
+    <main class="content" id="main" tabindex="-1">
+      <div class="page-head">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Контакты</span></li>
+          </ol>
+        </nav>
+        <h1>Контакты</h1>
+        <p class="page-head__lead">Позвоните, напишите или оставьте сообщение через форму — ответим в течение рабочего дня.</p>
+      </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+      <ul class="contacts-grid" aria-label="Контактная информация">
+        <li class="card contact-card"><span class="adv-card__icon"><span class="ico ico-phone" aria-hidden="true"></span></span><div><h2 class="contact-card__title">Телефон</h2><p class="contact-card__value"><a href="tel:+79000000000">+7 (900) 000-00-00</a></p></div></li>
+        <li class="card contact-card"><span class="adv-card__icon"><span class="ico ico-mail" aria-hidden="true"></span></span><div><h2 class="contact-card__title">E-mail</h2><p class="contact-card__value"><a href="mailto:info@example.com">info@example.com</a></p></div></li>
+        <li class="card contact-card"><span class="adv-card__icon"><span class="ico ico-pin" aria-hidden="true"></span></span><div><h2 class="contact-card__title">Адрес</h2><p class="contact-card__value">Москва, проспект Вернадского, 78</p></div></li>
+        <li class="card contact-card adv-card--accent"><span class="adv-card__icon"><span class="ico ico-clock" aria-hidden="true"></span></span><div><h2 class="contact-card__title">Часы работы</h2><p class="contact-card__value">Ежедневно, 9:00–21:00</p></div></li>
+      </ul>
+
+      <section class="section" id="feedback" aria-labelledby="feedback-title">
+        <div class="feedback-layout">
+          <div class="card">
+            <h2 id="feedback-title">Обратная связь</h2>
+            <p class="section__lead">Вопрос о товаре, доставке или гарантии — напишите, и мы ответим на e-mail.</p>
+            <form class="order-form" id="feedback-form" action="#" method="post" novalidate data-validate data-success="Сообщение отправлено! Ответим на ваш e-mail.">
+              <div class="order-form__row">
+                <div class="order-form__field">
+                  <label class="order-form__label" for="feedback-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+                  <input class="order-form__input" id="feedback-name" name="name" type="text" minlength="2" autocomplete="name" required>
+                </div>
+                <div class="order-form__field">
+                  <label class="order-form__label" for="feedback-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+                  <input class="order-form__input" id="feedback-email" name="email" type="email" autocomplete="email" placeholder="name@example.ru" required>
+                </div>
+              </div>
+              <div class="order-form__field">
+                <label class="order-form__label" for="feedback-message">Сообщение <span class="order-form__required" aria-hidden="true">*</span></label>
+                <textarea class="order-form__textarea" id="feedback-message" name="message" rows="4" minlength="10" required></textarea>
+              </div>
+              <div class="order-form__actions">
+                <button class="button button--primary" type="submit">Отправить сообщение</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Хотите заказать товар?</h2>
+            <p>Оформите заявку на отдельной странице или нажмите «Заказать» в карточке товара — выбранный товар подставится в форму автоматически.</p>
+            <a class="button button--primary" href="order.html">Перейти к заявке</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
+          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
+        </div>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="site-footer__title">Связаться</h2>
+          <ul class="site-footer__list">
+            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          </ul>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden><span class="ico ico-check" aria-hidden="true"></span><span class="success-message__text">Готово!</span></p>
 </body>
 </html>
