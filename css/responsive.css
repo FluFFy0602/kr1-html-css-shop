@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Responsive styles (mobile first). Loaded after style.css:
+   the base rules there target phones, and here min-width queries
+   add enhancements for larger screens.
+   Breakpoints: 480px — large phone, 600px — tables and forms,
+   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop.
+   ========================================================================== */
+
+/* ---------- 480px: large phone ---------- */
+@media (min-width: 480px) {
+  .hero__actions { flex-direction: row; flex-wrap: wrap; }
+  .order-form__actions { flex-direction: row; justify-content: flex-end; }
+  .product-page__actions { flex-direction: row; flex-wrap: wrap; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- 600px: the specs table becomes a table again ---------- */
+@media (min-width: 600px) {
+  .specs-table { display: table; }
+  .specs-table tbody { display: table-row-group; }
+  .specs-table tr { display: table-row; padding: 0; }
+  .specs-table th, .specs-table td { display: table-cell; padding: 12px var(--space-md); border-bottom: 1px solid var(--border); }
+  .specs-table tr:last-child th, .specs-table tr:last-child td { border-bottom: 0; }
+  .specs-table__name { width: 40%; font-size: 14px; }
+  .specs-table__caption { padding-bottom: var(--space-sm); }
+  .specs-table tr:hover { background: var(--row-hover); }
+
+  .order-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+}
+
+/* ---------- 768px: tablet ---------- */
+@media (min-width: 768px) {
+  :root { --gutter: 24px; }
+
+  h1 { font-size: 30px; }
+  .content { padding-top: var(--space-lg); }
+  .card { padding: var(--space-lg); }
+
+  .hero { grid-template-columns: 1.1fr 1fr; align-items: center; padding: var(--space-xl); }
+  .hero__title { font-size: 34px; }
+
+  .products-grid,
+  .reviews__list,
+  .advantages,
+  .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .product-page { grid-template-columns: 1fr 1fr; align-items: start; }
+  .product-page__specs { grid-column: 1 / -1; }
+
+  .order-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .order-summary { position: sticky; top: calc(var(--header-h) + var(--space-md)); }
+  .feedback-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .site-footer__inner { grid-template-columns: 2fr 1fr 1fr; }
+  .site-footer__bottom { grid-column: 1 / -1; }
+  .success-message { bottom: var(--space-xl); }
+}
+
+/* ---------- 1024px: laptop — navigation turns into a sidebar, as in the portal ---------- */
+@media (min-width: 1024px) {
+  :root { --header-h: 0px; --gutter: 32px; }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sider-w);
+    display: flex;
+    flex-direction: column;
+  }
+  .site-header__bar { height: auto; padding: 18px 16px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .site-header__icon { display: none; }
+
+  .site-nav,
+  .js .site-nav {
+    position: static;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: auto;
+    padding: var(--space-md) var(--space-sm) 0;
+    overflow-y: auto;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .js .site-nav__head { display: none; }
+  .nav-overlay { display: none; }
+  .nav-open { overflow: visible; }
+
+  .page { min-height: 100vh; margin-left: var(--sider-w); }
+  .content { padding-top: var(--space-xl); }
+
+  .hero { padding: 40px; }
+  .hero__title { font-size: 40px; }
+
+  .advantages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .adv-card { flex-direction: column; }
+  .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faq__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+  /* Catalog: sticky filter on the left, product grid on the right */
+  .catalog-layout { grid-template-columns: 260px minmax(0, 1fr); }
+  .catalog-filters { position: sticky; top: var(--space-lg); }
+  .js .catalog-filters__toggle { display: none; }
+  .js .catalog-filters__title { display: block; }
+  .js .catalog-filters__body { padding-top: var(--space-md); }
+  .catalog-filters__body[hidden],
+  .js .catalog-filters__toggle[aria-expanded="false"] ~ .catalog-filters__body { display: block; }
+  .catalog-products .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .product-page { grid-template-columns: 1.1fr 1fr; gap: var(--space-xl); }
+}
+
+/* ---------- 1280px: large desktop ---------- */
+@media (min-width: 1280px) {
+  .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr 1fr; padding: 48px; }
+}

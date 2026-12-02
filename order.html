@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Оформление заявки в Орбита Маркет: выберите товар, оставьте контакты и удобную дату связи.">
+  <meta name="theme-color" content="#0A1A34">
+  <title>Оформить заявку — Орбита Маркет</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/features.css">
+  <!-- Apply the theme before first paint so the page doesn't flash a light background -->
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/order.js" defer></script>
+  <script src="js/features.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
+      <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__head">
+        <span class="logo">Меню</span>
+        <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
+      </div>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
+      </ul>
+      <p class="site-nav__group" id="nav-home-sections">На главной</p>
+      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
+        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
+        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
+      </ul>
+      <div class="site-nav__rail">
+        <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
+        <button class="rail-button" type="button" data-hotkeys><span class="ico ico-keyboard" aria-hidden="true"></span>Горячие клавиши</button>
+      </div>
+    </nav>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <div class="page">
+    <main class="content" id="main" tabindex="-1">
+      <div class="page-head">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Оформление заявки</span></li>
+          </ol>
+        </nav>
+        <h1>Оформление заявки</h1>
+        <p class="page-head__lead">Выберите товар и оставьте контакты — мы свяжемся с вами в выбранный день. Заявка учебная: отправка имитируется в браузере.</p>
+      </div>
+
+      <div class="order-layout">
+        <section class="card" aria-labelledby="order-form-title">
+          <h2 class="visually-hidden" id="order-form-title">Форма заявки</h2>
+          <form class="order-form" id="order-form" action="#" method="post" novalidate data-validate data-success="Заявка отправлена! Мы свяжемся с вами в ближайшее время.">
+            <p class="order-form__note">Поля со звёздочкой <span class="order-form__required" aria-hidden="true">*</span> обязательны.</p>
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-product">Товар <span class="order-form__required" aria-hidden="true">*</span></label>
+              <select class="order-form__select" id="order-product" name="product" required>
+                <option value="">Выберите товар</option>
+              </select>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Как к вам обращаться" minlength="2" autocomplete="given-name" required>
+            </div>
+            <div class="order-form__row">
+              <div class="order-form__field">
+                <label class="order-form__label" for="order-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+                <input class="order-form__input" id="order-email" name="email" type="email" placeholder="name@example.ru" autocomplete="email" required>
+              </div>
+              <div class="order-form__field">
+                <label class="order-form__label" for="order-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+                <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" autocomplete="tel" maxlength="18" aria-describedby="order-phone-hint" required>
+                <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+              </div>
+            </div>
+            <div class="order-form__row">
+              <div class="order-form__field">
+                <label class="order-form__label" for="order-date">Дата связи</label>
+                <input class="order-form__input" id="order-date" name="date" type="date">
+              </div>
+              <div class="order-form__field">
+                <label class="order-form__label" for="order-topic">Тема заявки <span class="order-form__required" aria-hidden="true">*</span></label>
+                <select class="order-form__select" id="order-topic" name="topic" required>
+                  <option value="">Выберите тему</option>
+                  <option value="product">Заказ товара</option>
+                  <option value="consultation">Консультация</option>
+                  <option value="delivery">Доставка</option>
+                </select>
+              </div>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-comment">Комментарий</label>
+              <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Цвет, удобное время звонка и т. п."></textarea>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__agreement" for="order-agreement">
+                <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
+                <span>Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+            <div class="order-form__actions">
+              <button class="button button--secondary" type="reset">Очистить</button>
+              <button class="button button--primary" type="submit">Отправить заявку</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card order-summary" aria-labelledby="order-summary-title">
+          <div class="order-summary__media" id="order-summary-media" hidden></div>
+          <h2 class="order-summary__title" id="order-summary-title">Товар не выбран</h2>
+          <p class="order-summary__price" id="order-summary-price"></p>
+          <p class="section__lead" id="order-summary-text">Выберите товар в форме — здесь появятся его фото и цена.</p>
+          <ol class="order-summary__steps">
+            <li>Заполните форму и отправьте заявку.</li>
+            <li>Менеджер позвонит в выбранный день.</li>
+            <li>Доставим заказ за 1–2 дня.</li>
+          </ol>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
+          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
+        </div>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="site-footer__title">Связаться</h2>
+          <ul class="site-footer__list">
+            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          </ul>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden><span class="ico ico-check" aria-hidden="true"></span><span class="success-message__text">Готово!</span></p>
+</body>
+</html>

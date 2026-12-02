@@ -1,73 +1,66 @@
-// Renders product.html for the product selected by ?id=<id>.
-const productId = new URLSearchParams(window.location.search).get('id');
-const product = PRODUCTS.find((item) => item.id === productId);
+// Product page: product.html?id=<id>. Loaded after data.js and main.js.
+(function () {
+  'use strict';
 
-const productRoot = document.getElementById('product');
-const productNotFound = document.getElementById('product-not-found');
-const breadcrumbCurrent = document.getElementById('breadcrumb-product');
+  const id = new URLSearchParams(window.location.search).get('id');
+  const item = findProduct(id);
+  const page = document.getElementById('product');
+  const notFound = document.getElementById('product-not-found');
+  const crumb = document.getElementById('breadcrumb-product');
 
-const priceFormatter = new Intl.NumberFormat('ru-RU');
-
-function setText(id, text) {
-  document.getElementById(id).textContent = text;
-}
-
-if (product) {
-  document.title = `${product.name} — Учебный интернет-магазин`;
-  document
-    .querySelector('meta[name="description"]')
-    .setAttribute('content', `${product.name}: ${product.description}`);
-
-  breadcrumbCurrent.textContent = product.name;
-
-  const image = document.getElementById('product-image');
-  image.src = product.image;
-  image.alt = product.name;
-
-  setText('product-category', product.category);
-  setText('product-title', product.name);
-  setText('product-description', product.description);
-  setText('product-price', `${priceFormatter.format(product.price)} руб.`);
-
-  const badge = document.getElementById('product-badge');
-  if (product.badge) {
-    badge.textContent = product.badge;
-    badge.hidden = false;
+  if (!item) {
+    crumb.textContent = 'Товар не найден';
+    document.title = 'Товар не найден — Орбита Маркет';
+    notFound.hidden = false;
+    return;
   }
+
+  const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+  document.title = `${item.title} — Орбита Маркет`;
+  document.querySelector('meta[name="description"]').setAttribute('content', `${item.title}: ${item.short}`);
+  crumb.textContent = item.title;
+
+  const media = document.getElementById('product-media');
+  media.prepend(createPicture(item, {
+    className: 'product-page__image',
+    sizes: '(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw',
+    eager: true,
+    large: true,
+  }));
+
+  document.getElementById('product-category').textContent = item.category;
+  document.getElementById('product-title').textContent = item.title;
+  document.getElementById('product-description').textContent = item.description;
+  document.getElementById('product-rating').append(icon('star'), document.createTextNode(`${String(item.rating).replace('.', ',')} из 5`));
 
   const status = document.getElementById('product-status');
-  const orderButton = document.getElementById('product-order');
+  status.textContent = getProductStatus(item);
+  status.classList.add(item.isAvailable ? 'tag--success' : 'tag--danger');
 
-  if (product.available) {
-    status.textContent = 'В наличии';
-    orderButton.dataset.product = product.name;
-  } else {
-    status.textContent = 'Нет в наличии';
-    status.classList.add('product-page__status--unavailable');
-    orderButton.disabled = true;
-    orderButton.textContent = 'Недоступно';
+  document.getElementById('product-price').textContent = formatPrice(finalPrice);
+  if (item.discountPercent > 0) {
+    const old = document.getElementById('product-old-price');
+    old.textContent = `Без скидки ${formatPrice(item.price)} · выгода ${formatPrice(calculateDiscount(item.price, item.discountPercent))}`;
+    old.hidden = false;
   }
 
-  const specsBody = document.getElementById('product-specs');
-  product.specs.forEach(([name, value]) => {
+  const orderButton = document.getElementById('product-order');
+  if (item.isAvailable) {
+    orderButton.dataset.product = item.id;
+  } else {
+    orderButton.disabled = true;
+    orderButton.textContent = 'Нет в наличии';
+  }
+  document.getElementById('product-actions').append(createFavoriteButton(item, true));
+
+  const specs = document.getElementById('product-specs');
+  item.specs.forEach(([name, value]) => {
     const row = document.createElement('tr');
-
-    const nameCell = document.createElement('th');
+    const nameCell = el('th', 'specs-table__name', name);
     nameCell.scope = 'row';
-    nameCell.className = 'specs-table__name';
-    nameCell.textContent = name;
-
-    const valueCell = document.createElement('td');
-    valueCell.className = 'specs-table__value';
-    valueCell.textContent = value;
-
-    row.append(nameCell, valueCell);
-    specsBody.append(row);
+    row.append(nameCell, el('td', 'specs-table__value', value));
+    specs.append(row);
   });
 
-  productRoot.hidden = false;
-} else {
-  breadcrumbCurrent.textContent = 'Товар не найден';
-  document.title = 'Товар не найден — Учебный интернет-магазин';
-  productNotFound.hidden = false;
-}
+  page.hidden = false;
+})();

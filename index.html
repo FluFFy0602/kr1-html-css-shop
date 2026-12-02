@@ -2,426 +2,307 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Главная страница учебного интернет-магазина: преимущества и популярные товары.">
-  <title>Учебный интернет-магазин</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Орбита Маркет — учебный интернет-магазин электроники: смартфоны, ноутбуки, планшеты, наушники и аксессуары с доставкой и гарантией.">
+  <meta name="theme-color" content="#0A1A34">
+  <title>Орбита Маркет — магазин электроники</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/features.css">
+  <!-- Apply the theme before first paint so the page doesn't flash a light background -->
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-        </ul>
-      </nav>
+    <div class="site-header__bar">
+      <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
+      <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Учебный интернет-магазин</h1>
-      <p>
-        Это стартовая страница учебного frontend-проекта.
-        В дальнейшем на её основе будет разработан многостраничный сайт
-        интернет-магазина или каталога услуг.
-      </p>
-      <a class="button button--primary" href="#popular">Перейти к товарам</a>
-    </section>
-
-    <section class="section" id="advantages">
-      <h2 class="section__title">Преимущества проекта</h2>
-
-      <ul class="advantages-list">
-        <li>понятная HTML-структура;</li>
-        <li>семантические блоки страницы;</li>
-        <li>подключение внешнего CSS-файла;</li>
-        <li>подготовка к разработке многостраничного сайта.</li>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__head">
+        <span class="logo">Меню</span>
+        <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
+      </div>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
       </ul>
-    </section>
-
-    <section class="section" id="popular">
-      <h2 class="section__title">Популярные товары</h2>
-
-      <div class="products-grid">
-        <article class="product-card product-card--featured">
-          <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/smartphone.svg" alt="" width="320" height="200" loading="lazy">
-          <p class="product-card__category">Смартфоны</p>
-          <h3 class="product-card__title">Смартфон Nova X5</h3>
-          <p class="product-card__description">Экран AMOLED 6,7", 128 ГБ памяти, тройная камера 50 Мп.</p>
-          <p class="product-card__price">Цена: 29&nbsp;990 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Смартфон Nova X5">
-            Заказать
-          </button>
-        </article>
-
-        <article class="product-card">
-          <span class="product-card__badge">Новинка</span>
-          <img class="product-card__image" src="images/headphones.svg" alt="" width="320" height="200" loading="lazy">
-          <p class="product-card__category">Наушники</p>
-          <h3 class="product-card__title">Наушники Aura Buds</h3>
-          <p class="product-card__description">Беспроводные, шумоподавление, до 30 часов работы с кейсом.</p>
-          <p class="product-card__price">Цена: 5&nbsp;490 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Наушники Aura Buds">
-            Заказать
-          </button>
-        </article>
-
-        <article class="product-card product-card--discount">
-          <span class="product-card__badge">Скидка</span>
-          <img class="product-card__image" src="images/laptop.svg" alt="" width="320" height="200" loading="lazy">
-          <p class="product-card__category">Ноутбуки</p>
-          <h3 class="product-card__title">Ноутбук Vector 14</h3>
-          <p class="product-card__description">14" IPS, 16 ГБ памяти, SSD 512 ГБ, вес 1,4 кг.</p>
-          <p class="product-card__price">Цена: 49&nbsp;990 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Ноутбук Vector 14">
-            Заказать
-          </button>
-        </article>
+      <p class="site-nav__group" id="nav-home-sections">На главной</p>
+      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
+        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
+        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
+      </ul>
+      <div class="site-nav__rail">
+        <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
+        <button class="rail-button" type="button" data-hotkeys><span class="ico ico-keyboard" aria-hidden="true"></span>Горячие клавиши</button>
       </div>
-    </section>
+    </nav>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
 
-    <section class="section faq" id="faq">
-      <h2 class="section__title">Частые вопросы</h2>
-
-      <p class="faq__intro">
-        Ответы на самые частые вопросы о заявках, каталоге и работе сайта.
-        Нажмите на вопрос, чтобы раскрыть ответ.
-      </p>
-
-      <div class="faq__group">
-        <h3 class="faq__group-title">Заявка</h3>
-
-        <details class="faq__item">
-          <summary class="faq__question">Как оформить заявку на товар?</summary>
-          <div class="faq__answer">
-            <ol class="faq__list">
-              <li>Найдите товар в блоке «Популярные товары».</li>
-              <li>Нажмите кнопку «Заказать» в его карточке.</li>
-              <li>Заполните форму в открывшемся окне: название выбранного товара уже указано вверху.</li>
-              <li>Нажмите «Отправить заявку». Под блоком отзывов появится сообщение об успешной отправке.</li>
-            </ol>
+  <div class="page">
+    <main class="content" id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Учебный магазин электроники</p>
+          <h1 class="hero__title" id="hero-title">Гаджеты, которые работают на вас</h1>
+          <p class="hero__text">Смартфоны, ноутбуки, планшеты, наушники и аксессуары. Оставьте заявку за минуту — мы перезвоним в удобный день.</p>
+          <div class="hero__actions">
+            <a class="button button--primary button--lg" href="catalog.html">Перейти в каталог</a>
+            <a class="button button--ghost button--lg" href="#popular">Популярные товары</a>
           </div>
-        </details>
+        </div>
+        <picture class="hero__media">
+          <source type="image/webp" srcset="images/hero-640.webp 640w, images/hero-960.webp 960w, images/hero-1280.webp 1280w" sizes="(min-width: 1280px) 520px, (min-width: 768px) 45vw, calc(100vw - 64px)">
+          <img src="images/hero-640.jpg" srcset="images/hero-640.jpg 640w, images/hero-960.jpg 960w, images/hero-1280.jpg 1280w" sizes="(min-width: 1280px) 520px, (min-width: 768px) 45vw, calc(100vw - 64px)" alt="Ноутбук, смартфон, наушники и смарт-часы на светлом столе" width="640" height="400" fetchpriority="high">
+        </picture>
+      </section>
 
-        <details class="faq__item">
-          <summary class="faq__question">Какие поля в форме обязательны?</summary>
-          <div class="faq__answer">
-            <p>Обязательные поля отмечены красной «звёздочкой»:</p>
-            <ul class="faq__list">
-              <li>имя (не короче двух символов);</li>
-              <li>e-mail в формате <code class="faq__code">name@example.ru</code>;</li>
-              <li>телефон в формате <code class="faq__code">+7 (900) 000-00-00</code>;</li>
-              <li>тема заявки;</li>
-              <li>согласие на обработку данных.</li>
-            </ul>
-            <p>Дата связи и комментарий необязательны.</p>
+      <section class="section" id="advantages" aria-labelledby="advantages-title">
+        <div class="section__head">
+          <h2 id="advantages-title">Почему выбирают нас</h2>
+        </div>
+        <ul class="advantages" data-reveal>
+          <li class="card adv-card"><span class="adv-card__icon"><span class="ico ico-truck" aria-hidden="true"></span></span><div><h3 class="adv-card__title">Доставка за 1–2 дня</h3><p class="adv-card__text">Привезём заказ курьером или в пункт выдачи рядом с домом.</p></div></li>
+          <li class="card adv-card adv-card--accent"><span class="adv-card__icon"><span class="ico ico-shield" aria-hidden="true"></span></span><div><h3 class="adv-card__title">Официальная гарантия</h3><p class="adv-card__text">Год гарантии на всю технику и обмен в течение 14 дней.</p></div></li>
+          <li class="card adv-card"><span class="adv-card__icon"><span class="ico ico-tag" aria-hidden="true"></span></span><div><h3 class="adv-card__title">Честные цены</h3><p class="adv-card__text">Скидки видны сразу в карточке, без скрытых наценок.</p></div></li>
+          <li class="card adv-card"><span class="adv-card__icon"><span class="ico ico-chat" aria-hidden="true"></span></span><div><h3 class="adv-card__title">Поддержка 7 дней в неделю</h3><p class="adv-card__text">Поможем выбрать гаджет и ответим на вопросы по заявке.</p></div></li>
+        </ul>
+        <ul class="stats" aria-label="Магазин в цифрах">
+          <li class="card stat"><span class="stat__value" data-count="15">15</span><span class="stat__label">товаров в каталоге</span></li>
+          <li class="card stat"><span class="stat__value" data-count="5">5</span><span class="stat__label">категорий</span></li>
+          <li class="card stat"><span class="stat__value" data-count="4.8">4,8</span><span class="stat__label">средняя оценка</span></li>
+          <li class="card stat"><span class="stat__value" data-count="24" data-suffix=" ч">24 ч</span><span class="stat__label">на ответ по заявке</span></li>
+        </ul>
+      </section>
+
+      <section class="section home-products" id="popular" aria-labelledby="popular-title">
+        <div class="section__head">
+          <h2 id="popular-title">Популярные товары</h2>
+          <a class="section__link" href="catalog.html">Весь каталог</a>
+        </div>
+        <ul class="products-grid" data-popular data-reveal></ul>
+      </section>
+
+      <section class="section card js-check" aria-labelledby="js-check-title">
+        <div>
+          <h2 id="js-check-title">Проверка JavaScript</h2>
+          <p class="section__lead">Учебный блок практики 15: товар недели из <code>js/data.js</code>, обработанный функциями из <code>js/main.js</code> и выведенный через <code>textContent</code>.</p>
+        </div>
+        <p class="js-check__message js-message" role="status">JavaScript пока не выполнился.</p>
+        <pre class="product-output"></pre>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="section__head">
+          <div>
+            <h2 id="faq-title">Частые вопросы</h2>
+            <p class="section__lead">Ответы о заявках, каталоге и работе сайта. Нажмите на вопрос, чтобы раскрыть ответ.</p>
           </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Почему форма не отправляется и поле подсвечено красным?</summary>
-          <div class="faq__answer">
-            <p>
-              Форма проверяет данные перед отправкой. Красная рамка означает,
-              что значение пустое или записано неверно, чаще всего это телефон
-              не в том формате. Исправьте поле: рамка пропадёт сразу, как только
-              значение станет корректным.
-            </p>
+        </div>
+        <div class="faq__groups">
+          <div class="faq__group">
+            <h3 class="faq__group-title">Заявка</h3>
+            <details class="faq__item" id="faq-order">
+              <summary class="faq__question">Как оформить заявку на товар?</summary>
+              <div class="faq__answer">
+                <ol class="faq__list">
+                  <li>Найдите товар в каталоге или в блоке «Популярные товары».</li>
+                  <li>Нажмите «Заказать» — откроется окно заявки с выбранным товаром.</li>
+                  <li>Заполните форму и нажмите «Отправить заявку».</li>
+                  <li>Внизу экрана появится уведомление об успешной отправке.</li>
+                </ol>
+                <p>Заявку можно оформить и на отдельной странице <a href="order.html">«Оформить заявку»</a>.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-fields">
+              <summary class="faq__question">Какие поля в форме обязательны?</summary>
+              <div class="faq__answer">
+                <p>Обязательные поля отмечены красной «звёздочкой»: имя (не короче двух символов), e-mail в формате <code>name@example.ru</code>, телефон в формате <code>+7 (900) 000-00-00</code>, тема заявки и согласие на обработку данных.</p>
+                <p>Дата связи и комментарий необязательны.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-errors">
+              <summary class="faq__question">Почему форма не отправляется?</summary>
+              <div class="faq__answer">
+                <p>Форма проверяет данные перед отправкой. Под ошибочным полем появляется подсказка, что именно не так, а курсор переходит к первому такому полю. Сообщение пропадает, как только значение станет корректным.</p>
+              </div>
+            </details>
           </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Можно ли изменить или отменить заявку после отправки?</summary>
-          <div class="faq__answer">
-            <p>
-              Да. Напишите или позвоните по контактам со страницы
-              <a href="contacts.html">«Контакты»</a> и назовите товар,
-              который указали в заявке. Учебная версия сайта не хранит заявки,
-              поэтому изменения вносятся только по обращению.
-            </p>
+          <div class="faq__group">
+            <h3 class="faq__group-title">Каталог и товары</h3>
+            <details class="faq__item" id="faq-stock">
+              <summary class="faq__question">Как узнать о наличии товара?</summary>
+              <div class="faq__answer">
+                <p>У недоступных товаров серое фото, бейдж «Нет в наличии» и неактивная кнопка. На странице товара статус показан рядом с ценой.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-favorites">
+              <summary class="faq__question">Как работает избранное?</summary>
+              <div class="faq__answer">
+                <p>Нажмите на сердечко в карточке товара. Избранное сохраняется в браузере и остаётся после перезагрузки; посмотреть его можно в разделе <a href="catalog.html?favorites=1">«Избранное»</a>.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-filters">
+              <summary class="faq__question">Как найти нужный товар?</summary>
+              <div class="faq__answer">
+                <p>В каталоге есть фильтр по категориям и цене, сортировка и постраничный вывод. Самый быстрый способ — поиск: нажмите <kbd>/</kbd> или <kbd>Ctrl</kbd><kbd>K</kbd> и начните вводить название.</p>
+              </div>
+            </details>
           </div>
-        </details>
-      </div>
-
-      <div class="faq__group">
-        <h3 class="faq__group-title">Каталог и товары</h3>
-
-        <details class="faq__item">
-          <summary class="faq__question">Как узнать о наличии товара?</summary>
-          <div class="faq__answer">
-            <p>
-              Наличие видно в <a href="catalog.html">каталоге</a> по карточке:
-              у недоступных товаров серый фон, бейдж «Нет в наличии»
-              и неактивная кнопка «Недоступно».
-            </p>
+          <div class="faq__group">
+            <h3 class="faq__group-title">О сайте</h3>
+            <details class="faq__item" id="faq-real">
+              <summary class="faq__question">Это настоящий интернет-магазин?</summary>
+              <div class="faq__answer">
+                <p>Нет, это учебный проект по дисциплине «Фронтенд и бэкенд разработка». Товары, цены, отзывы и заявки вымышленные, оплата и доставка не подключены.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-data">
+              <summary class="faq__question">Куда уходят данные из формы?</summary>
+              <div class="faq__answer">
+                <p>Никуда. Отправка имитируется в браузере: скрипт ждёт ответа «сервера» меньше секунды и очищает форму. В браузере сохраняются только тема оформления и избранное.</p>
+              </div>
+            </details>
+            <details class="faq__item" id="faq-keyboard">
+              <summary class="faq__question">Можно ли пользоваться сайтом с клавиатуры?</summary>
+              <div class="faq__answer">
+                <p>Да. Все элементы доступны через <kbd>Tab</kbd> и имеют видимую рамку фокуса. Горячие клавиши: <kbd>G</kbd>, затем <kbd>C</kbd> — каталог, <kbd>T</kbd> — тема, <kbd>?</kbd> — полный список.</p>
+              </div>
+            </details>
           </div>
-        </details>
+        </div>
+      </section>
 
-        <details class="faq__item">
-          <summary class="faq__question">Что означают бейджи «Хит», «Новинка» и «Скидка»?</summary>
-          <div class="faq__answer">
-            <ul class="faq__list">
-              <li><strong>Хит</strong> — популярный товар, у карточки синяя рамка;</li>
-              <li><strong>Новинка</strong> — недавно добавленный товар;</li>
-              <li><strong>Скидка</strong> — товар по сниженной цене, рамка и цена выделены красным.</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Работают ли фильтры в каталоге?</summary>
-          <div class="faq__answer">
-            <p>
-              Пока нет. Блок фильтров в учебной версии показывает раскладку
-              страницы: категории и диапазон цены. Фильтрация карточек
-              будет добавлена позже вместе с JavaScript.
-              При прокрутке списка блок фильтров остаётся на экране слева.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Как быстро перейти к нужному разделу?</summary>
-          <div class="faq__answer">
-            <p>
-              Используйте меню в шапке: пункты «Преимущества», «Популярные товары»
-              и «Частые вопросы» плавно прокручивают страницу к нужному блоку,
-              а «Каталог» и «Контакты» открывают отдельные страницы.
-              Кнопка «Наверх» в правом нижнем углу возвращает к началу страницы.
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <div class="faq__group">
-        <h3 class="faq__group-title">О сайте</h3>
-
-        <details class="faq__item">
-          <summary class="faq__question">Это настоящий интернет-магазин?</summary>
-          <div class="faq__answer">
-            <p>
-              Нет, это учебный проект по дисциплине «Фронтенд и бэкенд разработка».
-              Товары, цены, отзывы и заявки вымышленные, оплата и доставка
-              не подключены.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Какие данные сохраняются и куда они уходят?</summary>
-          <div class="faq__answer">
-            <p>
-              Никуда. Сайт работает только в браузере: форма проверяется скриптом
-              на странице, а введённые данные не отправляются на сервер и не сохраняются.
-              После успешной отправки форма очищается.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__question">Удобно ли пользоваться сайтом с клавиатуры?</summary>
-          <div class="faq__answer">
-            <p>
-              Да. Все ссылки, кнопки и поля формы доступны через <kbd class="faq__key">Tab</kbd>
-              и имеют видимую рамку фокуса. Вопросы в этом разделе раскрываются
-              клавишами <kbd class="faq__key">Enter</kbd> и <kbd class="faq__key">Пробел</kbd>, а окно заявки
-              закрывается клавишей <kbd class="faq__key">Esc</kbd>.
-            </p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section reviews" id="reviews">
-      <h2 class="section__title">Отзывы</h2>
-
-      <div class="reviews__list">
-        <article class="review-card">
-          <header class="review-card__header">
-            <span class="review-card__avatar" aria-hidden="true">А</span>
-            <div class="review-card__person">
-              <p class="review-card__author">Анна</p>
-              <p class="review-card__city">Москва</p>
+      <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="section__head">
+          <h2 id="reviews-title">Отзывы</h2>
+        </div>
+        <div class="reviews__list" data-reveal>
+          <article class="card review-card">
+            <div class="review-card__header">
+              <span class="review-card__avatar" aria-hidden="true">А</span>
+              <div class="review-card__person"><p class="review-card__author">Анна</p><p class="review-card__city">Москва</p></div>
+              <span class="review-card__rating" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
             </div>
-            <span class="review-card__rating" role="img" aria-label="Оценка: 5 из 5">
-              <span class="review-card__star">★★★★★</span>
-            </span>
-          </header>
-          <p class="review-card__text">
-            Удобный каталог, заявка оформилась за минуту. Всё понятно с первого раза.
-          </p>
-        </article>
-
-        <article class="review-card">
-          <header class="review-card__header">
-            <span class="review-card__avatar" aria-hidden="true">И</span>
-            <div class="review-card__person">
-              <p class="review-card__author">Игорь</p>
-              <p class="review-card__city">Казань</p>
+            <p class="review-card__text">Удобный каталог, заявка оформилась за минуту. Всё понятно с первого раза.</p>
+          </article>
+          <article class="card review-card">
+            <div class="review-card__header">
+              <span class="review-card__avatar" aria-hidden="true">И</span>
+              <div class="review-card__person"><p class="review-card__author">Игорь</p><p class="review-card__city">Казань</p></div>
+              <span class="review-card__rating" role="img" aria-label="Оценка: 4 из 5">★★★★<span class="review-card__star--empty">★</span></span>
             </div>
-            <span class="review-card__rating" role="img" aria-label="Оценка: 4 из 5">
-              <span class="review-card__star">★★★★</span><span class="review-card__star review-card__star--empty">★</span>
-            </span>
-          </header>
-          <p class="review-card__text">
-            Понравилось, что сразу видно наличие товара и скидки. Меню простое.
-          </p>
-        </article>
-
-        <article class="review-card review-card--accent">
-          <header class="review-card__header">
-            <span class="review-card__avatar" aria-hidden="true">М</span>
-            <div class="review-card__person">
-              <p class="review-card__author">Мария</p>
-              <p class="review-card__city">Тверь</p>
+            <p class="review-card__text">Понравилось, что сразу видно наличие товара и скидки. Тёмная тема — отдельный плюс.</p>
+          </article>
+          <article class="card review-card review-card--accent">
+            <div class="review-card__header">
+              <span class="review-card__avatar" aria-hidden="true">М</span>
+              <div class="review-card__person"><p class="review-card__author">Мария</p><p class="review-card__city">Тверь</p></div>
+              <span class="review-card__rating" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
             </div>
-            <span class="review-card__rating" role="img" aria-label="Оценка: 5 из 5">
-              <span class="review-card__star">★★★★★</span>
-            </span>
-          </header>
-          <p class="review-card__text">
-            Лучший учебный магазин, который я видел. Форма проверяет все поля.
-          </p>
-        </article>
+            <p class="review-card__text">Добавила пару гаджетов в избранное, через день вернулась — всё на месте. Форма подсказывает, где ошибка.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
+          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
+        </div>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="site-footer__title">Связаться</h2>
+          <ul class="site-footer__list">
+            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          </ul>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
+        </div>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <p class="success-message" id="success-message" role="status" aria-live="polite" hidden>
-      Форма успешно отправлена!
-    </p>
-
-    <aside class="aside-info">
-      <h2>Информация для студентов</h2>
-      <p>
-        На следующих практических занятиях этот проект будет расширяться:
-        появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-        БЭМ-структура и адаптивная версия сайта.
-      </p>
-    </aside>
-  </main>
-
-  <footer class="site-footer" id="contacts">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-
-    <a class="button button--primary scroll-top" href="#">Наверх</a>
-  </footer>
+  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden><span class="ico ico-check" aria-hidden="true"></span><span class="success-message__text">Форма успешно отправлена!</span></p>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <header class="order-dialog__header">
+    <div class="order-dialog__header">
       <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-      <button class="order-dialog__close" type="button" aria-label="Закрыть окно" data-close-dialog>&times;</button>
-    </header>
+      <button class="order-dialog__close" type="button" aria-label="Закрыть окно" data-close-dialog><span class="ico ico-close" aria-hidden="true"></span></button>
+    </div>
     <p class="order-dialog__product" id="order-dialog-product" hidden></p>
-
-    <form class="order-form" id="order-form" action="#" method="post" novalidate>
-      <input id="selected-product" name="selected-product" type="hidden">
-
-      <p class="order-form__note">Поля, отмеченные звёздочкой <span aria-hidden="true">(*)</span>, обязательны для заполнения.</p>
-
+    <form class="order-form" id="order-form" action="#" method="post" novalidate data-validate data-success="Заявка отправлена! Мы свяжемся с вами в ближайшее время.">
+      <input id="selected-product" name="product" type="hidden">
+      <p class="order-form__note">Поля со звёздочкой <span class="order-form__required" aria-hidden="true">*</span> обязательны.</p>
       <div class="order-form__field">
         <label class="order-form__label" for="order-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-name"
-          name="name"
-          type="text"
-          placeholder="Введите ваше имя"
-          minlength="2"
-          autocomplete="given-name"
-          autofocus
-          required
-        >
+        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Как к вам обращаться" minlength="2" autocomplete="given-name" required>
       </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-email"
-          name="email"
-          type="email"
-          placeholder="example@mail.ru"
-          autocomplete="email"
-          required
-        >
+      <div class="order-form__row">
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="name@example.ru" autocomplete="email" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+          <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" autocomplete="tel" maxlength="18" required>
+        </div>
       </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-phone"
-          name="phone"
-          type="tel"
-          inputmode="tel"
-          placeholder="+7 (900) 000-00-00"
-          pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-          autocomplete="tel"
-          maxlength="18"
-          aria-describedby="order-phone-hint"
-          required
-        >
-        <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+      <div class="order-form__row">
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-date">Дата связи</label>
+          <input class="order-form__input" id="order-date" name="date" type="date">
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-topic">Тема заявки <span class="order-form__required" aria-hidden="true">*</span></label>
+          <select class="order-form__select" id="order-topic" name="topic" required>
+            <option value="">Выберите тему</option>
+            <option value="product">Заказ товара</option>
+            <option value="consultation">Консультация</option>
+            <option value="delivery">Доставка</option>
+          </select>
+        </div>
       </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-date">Дата связи</label>
-        <input
-          class="order-form__input"
-          id="order-date"
-          name="date"
-          type="date"
-        >
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-topic">Тема заявки <span class="order-form__required" aria-hidden="true">*</span></label>
-        <select class="order-form__select" id="order-topic" name="topic" required>
-          <option value="">Выберите тему</option>
-          <option value="product">Заказ товара</option>
-          <option value="consultation">Консультация</option>
-          <option value="delivery">Доставка</option>
-        </select>
-      </div>
-
       <div class="order-form__field">
         <label class="order-form__label" for="order-comment">Комментарий</label>
-        <textarea
-          class="order-form__textarea"
-          id="order-comment"
-          name="comment"
-          rows="4"
-          placeholder="Укажите дополнительную информацию"
-        ></textarea>
+        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="3" placeholder="Цвет, удобное время звонка и т. п."></textarea>
       </div>
-
       <div class="order-form__field">
-        <label class="order-form__label" for="order-agreement">
-          <input
-            class="order-form__checkbox"
-            id="order-agreement"
-            name="agreement"
-            type="checkbox"
-            required
-          >
-          Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span>
+        <label class="order-form__agreement" for="order-agreement">
+          <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
+          <span>Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span></span>
         </label>
       </div>
-
       <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+        <button class="button button--secondary" type="button" data-close-dialog>Закрыть</button>
         <button class="button button--primary" type="submit">Отправить заявку</button>
       </div>
     </form>
