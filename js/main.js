@@ -473,6 +473,7 @@ const ERROR_TEXTS = {
 
 function fieldError(field) {
   if (field.type === 'checkbox' && field.validity.valueMissing) return 'Нужно согласие на обработку данных.';
+  if (field.validity.customError) return field.validationMessage;
   const key = Object.keys(ERROR_TEXTS).find((name) => field.validity[name]);
   return key ? ERROR_TEXTS[key] : 'Проверьте значение поля.';
 }
@@ -502,7 +503,7 @@ function showFieldError(field) {
 }
 
 function validateForm(form) {
-  const fields = Array.from(form.elements).filter((field) => field.willValidate && field.id);
+  const fields = Array.from(form.elements).filter((field) => field.willValidate && field.id && !field.dataset.field);
   const results = fields.map((field) => showFieldError(field));
   const firstInvalid = fields[results.indexOf(false)];
   firstInvalid?.focus();
@@ -543,8 +544,10 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
   });
 
   // The error disappears as soon as the value becomes valid
+  // (custom controls such as the date picker point to their native field via data-field)
   ['input', 'change'].forEach((type) => form.addEventListener(type, (event) => {
-    if (event.target.getAttribute('aria-invalid') === 'true') showFieldError(event.target);
+    const field = event.target.dataset.field ? document.getElementById(event.target.dataset.field) : event.target;
+    if (field?.getAttribute('aria-invalid') === 'true') showFieldError(field);
   }));
 });
 
