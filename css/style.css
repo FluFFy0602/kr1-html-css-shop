@@ -636,21 +636,6 @@ code {
 .rating { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
 .rating .ico { color: var(--star); }
 
-/* ---------- JavaScript check block (practice 15) ---------- */
-.js-check { display: grid; gap: var(--space-md); }
-.js-check__message { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-2); font-weight: 600; }
-.js-check__message.is-ok { color: var(--success); }
-.product-output {
-  margin: 0;
-  padding: var(--space-md);
-  overflow-x: auto;
-  border-radius: var(--radius);
-  background: #0f172a;
-  color: #e5e9f0;
-  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  white-space: pre-wrap;
-}
-[data-theme="dark"] .product-output { background: #070c17; box-shadow: inset 0 0 0 1px var(--border); }
 
 /* ---------- Reviews and FAQ ---------- */
 .reviews__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
@@ -815,7 +800,7 @@ code {
 /* ---------- Forms and modal ---------- */
 .order-form { display: grid; gap: var(--space-md); }
 .order-form__note { margin: 0; color: var(--text-2); font-size: 14px; }
-.order-form__field { display: grid; gap: 6px; min-width: 0; }
+.order-form__field { display: grid; align-content: start; gap: 6px; min-width: 0; }
 .order-form__label { color: var(--heading); font-weight: 600; font-size: 14px; }
 .order-form__required { color: var(--danger); }
 .order-form__hint { color: var(--text-2); font-size: 13px; }

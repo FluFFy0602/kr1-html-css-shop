@@ -12,10 +12,12 @@
   const sortSelect = document.getElementById('catalog-sort');
   const countText = document.getElementById('catalog-count');
   const pagination = document.getElementById('catalog-pagination');
+  const searchInput = document.getElementById('catalog-search');
   const params = new URLSearchParams(window.location.search);
 
   const state = {
     products: [],
+    query: (params.get('q') || '').trim(),
     categories: [],
     priceFrom: null,
     priceTo: null,
@@ -43,9 +45,21 @@
     title: (a, b) => a.title.localeCompare(b.title, 'ru'),
   };
 
+  // Case-insensitive search that also treats "ё" as "е"
+  function normalize(text) {
+    return text.toLowerCase().replace(/ё/g, 'е');
+  }
+
+  function matchesQuery(item) {
+    if (!state.query) return true;
+    const haystack = normalize(`${item.title} ${item.category} ${item.short}`);
+    return normalize(state.query).split(/\s+/).every((word) => haystack.includes(word));
+  }
+
   function filtered() {
     const favorites = getFavorites();
     return state.products
+      .filter(matchesQuery)
       .filter((item) => !state.categories.length || state.categories.includes(item.category))
       .filter((item) => {
         const price = calculateFinalPrice(item.price, item.discountPercent);
@@ -103,9 +117,13 @@
       const empty = document.createElement('li');
       empty.className = 'empty-state card';
       const title = document.createElement('p');
-      title.textContent = state.onlyFavorites
-        ? 'В избранном пока пусто. Нажмите на сердечко в карточке товара.'
-        : 'Под выбранные фильтры ничего не подошло. Попробуйте изменить условия.';
+      if (state.query) {
+        title.textContent = `По запросу «${state.query}» ничего не нашлось. Проверьте написание или сбросьте фильтры.`;
+      } else if (state.onlyFavorites) {
+        title.textContent = 'В избранном пока пусто. Нажмите на сердечко в карточке товара.';
+      } else {
+        title.textContent = 'Под выбранные фильтры ничего не подошло. Попробуйте изменить условия.';
+      }
       empty.append(title);
       grid.replaceChildren(empty);
     } else {
@@ -132,6 +150,17 @@
   });
   form.addEventListener('change', readForm);
   form.addEventListener('reset', () => setTimeout(readForm, 0));
+  // Search runs on every keystroke; the query is kept in the address (?q=) so the result can be shared
+  searchInput.value = state.query;
+  searchInput.addEventListener('input', () => {
+    state.query = searchInput.value.trim();
+    state.page = 1;
+    const url = new URL(window.location.href);
+    if (state.query) url.searchParams.set('q', state.query); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    render();
+  });
+
   sortSelect.addEventListener('change', () => {
     state.sort = sortSelect.value;
     state.page = 1;

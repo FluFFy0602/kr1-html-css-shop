@@ -40,7 +40,7 @@ function createProductSummary(item) {
   const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
   const status = getProductStatus(item);
 
-  return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+  return `${item.title} — ${formatPrice(finalPrice)}, ${status.toLowerCase()}.`;
 }
 
 const productSummary = createProductSummary(product);
@@ -66,12 +66,7 @@ if (messageElement) {
 if (productOutputElement) {
   // textContent renders the string as plain text. A string like <img src=x onerror=alert(1)>
   // would run a script via innerHTML, but here it is simply shown as characters.
-  productOutputElement.textContent = [
-    productSummary,
-    `Скидка: ${product.discountPercent} % (−${formatPrice(calculateDiscount(product.price, product.discountPercent))})`,
-    `Рейтинг: ${String(product.rating).replace('.', ',')} из 5`,
-    `Выгодное предложение: ${isGoodDeal ? 'да' : 'нет'}`,
-  ].join('\n');
+  productOutputElement.textContent = productSummary;
 }
 
 /* ================= 2. Product cards ================= */
@@ -187,16 +182,21 @@ function createProductCard(item, { eager = false } = {}) {
   }
   footer.append(price);
 
-  const order = el('button', 'button product-card__button', item.isAvailable ? 'Заказать' : 'Нет в наличии');
-  order.type = 'button';
+  const actions = el('div', 'product-card__actions');
   if (item.isAvailable) {
-    order.classList.add('button--primary');
+    actions.append(createCartButton(item));
+    const order = el('button', 'button button--secondary product-card__button', 'Купить в 1 клик');
+    order.type = 'button';
     order.dataset.product = item.id;
-    order.setAttribute('aria-label', `Заказать: ${item.title}`);
+    order.setAttribute('aria-label', `Купить в 1 клик: ${item.title}`);
+    actions.append(order);
   } else {
-    order.disabled = true;
+    const out = el('button', 'button product-card__button', 'Нет в наличии');
+    out.type = 'button';
+    out.disabled = true;
+    actions.append(out);
   }
-  footer.append(order);
+  footer.append(actions);
 
   body.append(meta, title, el('p', 'product-card__description', item.short), footer);
   card.append(media, body);
@@ -287,6 +287,100 @@ document.addEventListener('click', (event) => {
   void button.offsetWidth; // restart the animation
   button.classList.add('is-popping');
   showToast(active ? `«${button.dataset.title}» — в избранном` : `«${button.dataset.title}» убран из избранного`);
+});
+
+/* ================= 3b. Cart (localStorage) ================= */
+// The cart is an array of objects { id, qty }; prices are always taken from PRODUCTS,
+// so a tampered localStorage value cannot change what the customer pays.
+const CART_KEY = 'orbita-shop-cart';
+const CART_MAX_QTY = 99;
+
+function getCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    if (!Array.isArray(saved)) return [];
+    return saved
+      .filter((entry) => entry && findProduct(entry.id) && Number.isInteger(entry.qty) && entry.qty > 0)
+      .map((entry) => ({ id: entry.id, qty: Math.min(entry.qty, CART_MAX_QTY) }));
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (error) {
+    // without storage, the cart lasts until the page is reloaded
+  }
+  updateCartUI();
+  document.dispatchEvent(new CustomEvent('cart:change'));
+}
+
+function addToCart(id, qty = 1) {
+  const cart = getCart();
+  const entry = cart.find((line) => line.id === id);
+  if (entry) {
+    entry.qty = Math.min(entry.qty + qty, CART_MAX_QTY);
+  } else {
+    cart.push({ id, qty });
+  }
+  saveCart(cart);
+}
+
+function setCartQty(id, qty) {
+  const cart = getCart();
+  const next = qty > 0
+    ? cart.map((line) => (line.id === id ? { id, qty: Math.min(qty, CART_MAX_QTY) } : line))
+    : cart.filter((line) => line.id !== id);
+  saveCart(next);
+}
+
+function clearCart() {
+  saveCart([]);
+}
+
+function getCartCount(cart = getCart()) {
+  return cart.reduce((sum, line) => sum + line.qty, 0);
+}
+
+function getCartTotals(cart = getCart()) {
+  return cart.reduce((totals, line) => {
+    const item = findProduct(line.id);
+    const full = item.price * line.qty;
+    const final = calculateFinalPrice(item.price, item.discountPercent) * line.qty;
+    return { full: totals.full + full, total: totals.total + final, saving: totals.saving + full - final };
+  }, { full: 0, total: 0, saving: 0 });
+}
+
+function createCartButton(item, withText = true) {
+  const button = el('button', 'button button--primary product-card__button');
+  button.type = 'button';
+  button.dataset.cartAdd = item.id;
+  button.append(icon('cart'));
+  if (withText) button.append(document.createTextNode('В корзину'));
+  button.setAttribute('aria-label', `В корзину: ${item.title}`);
+  return button;
+}
+
+function updateCartUI() {
+  const count = getCartCount();
+  document.querySelectorAll('.cart-count').forEach((badge) => {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  });
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-cart-add]');
+  if (!button) return;
+  const item = findProduct(button.dataset.cartAdd);
+  if (!item || !item.isAvailable) return;
+  addToCart(item.id);
+  button.classList.remove('is-popping');
+  void button.offsetWidth; // restart the animation
+  button.classList.add('is-popping');
+  showToast(`«${item.title}» в корзине · всего товаров: ${getCartCount()}`);
 });
 
 /* ================= 4. Success notification ================= */
@@ -435,11 +529,13 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
     submit.classList.add('is-loading');
     submit.disabled = true;
 
-    const response = await sendForm(Object.fromEntries(new FormData(form)));
+    const data = Object.fromEntries(new FormData(form));
+    const response = await sendForm(data);
 
     submit.classList.remove('is-loading');
     submit.disabled = false;
     if (response.ok) {
+      form.dispatchEvent(new CustomEvent('form:sent', { detail: data }));
       form.reset();
       orderDialog?.close();
       showToast(form.dataset.success || 'Форма успешно отправлена!');
@@ -505,4 +601,42 @@ const popularGrid = document.querySelector('[data-popular]');
 if (popularGrid) {
   renderCards(popularGrid, PRODUCTS.filter((item) => item.badge === 'hit' && item.isAvailable).slice(0, 3));
 }
+
+// "Product of the week" on the home page: the practice 15 product object processed by the functions above
+const deal = document.getElementById('deal');
+if (deal) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  document.getElementById('deal-media').prepend(createPicture(product, {
+    className: 'deal__image',
+    sizes: '(min-width: 1024px) 440px, (min-width: 768px) 40vw, calc(100vw - 64px)',
+    large: true,
+  }));
+  document.getElementById('deal-category').textContent = product.category;
+  document.getElementById('deal-title').textContent = product.title;
+  document.getElementById('deal-price').textContent = formatPrice(finalPrice);
+  if (product.discountPercent > 0) {
+    const oldPrice = document.getElementById('deal-old-price');
+    oldPrice.textContent = formatPrice(product.price);
+    oldPrice.prepend(el('span', 'visually-hidden', 'Старая цена: '));
+    document.getElementById('deal-discount').textContent =
+      `−${product.discountPercent} % · выгода ${formatPrice(calculateDiscount(product.price, product.discountPercent))}`;
+  }
+
+  const status = document.getElementById('deal-status');
+  status.textContent = getProductStatus(product);
+  status.classList.add(product.isAvailable ? 'tag--success' : 'tag--danger');
+  document.getElementById('deal-rating').append(`Рейтинг ${String(product.rating).replace('.', ',')} из 5`);
+  document.getElementById('deal-good').hidden = !isGoodDeal;
+
+  const dealLink = document.getElementById('deal-link');
+  dealLink.href = `product.html?id=${encodeURIComponent(product.id)}`;
+  const dealCart = document.getElementById('deal-cart');
+  if (product.isAvailable) {
+    dealCart.dataset.cartAdd = product.id;
+  } else {
+    dealCart.disabled = true;
+  }
+}
+
 updateFavoriteUI();
+updateCartUI();

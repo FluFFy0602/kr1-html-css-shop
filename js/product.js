@@ -44,14 +44,19 @@
     old.hidden = false;
   }
 
+  const actions = document.getElementById('product-actions');
   const orderButton = document.getElementById('product-order');
   if (item.isAvailable) {
     orderButton.dataset.product = item.id;
+    const cartButton = createCartButton(item);
+    cartButton.classList.add('button--lg');
+    cartButton.removeAttribute('aria-label');
+    actions.prepend(cartButton);
   } else {
     orderButton.disabled = true;
     orderButton.textContent = 'Нет в наличии';
   }
-  document.getElementById('product-actions').append(createFavoriteButton(item, true));
+  actions.append(createFavoriteButton(item, true));
 
   const specs = document.getElementById('product-specs');
   item.specs.forEach(([name, value]) => {
