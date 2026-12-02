@@ -14,10 +14,15 @@
     group.label = category;
     PRODUCTS.filter((item) => item.category === category).forEach((item) => {
       const option = document.createElement('option');
+      const price = formatPrice(calculateFinalPrice(item.price, item.discountPercent));
       option.value = item.id;
-      option.textContent = `${item.title} — ${formatPrice(calculateFinalPrice(item.price, item.discountPercent))}`;
+      option.textContent = `${item.title} — ${price}`;
       option.disabled = !item.isAvailable;
       if (!item.isAvailable) option.textContent += ' (нет в наличии)';
+      // Extras for the custom dropdown (js/select.js)
+      option.dataset.label = item.title;
+      option.dataset.meta = item.isAvailable ? price : 'нет в наличии';
+      option.dataset.image = `images/products/${item.id}-480.webp`;
       group.append(option);
     });
     select.append(group);
