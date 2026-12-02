@@ -81,6 +81,7 @@
     { title: 'Главная', icon: 'home', href: 'index.html', keys: 'главная home' },
     { title: 'Каталог', icon: 'grid', href: 'catalog.html', keys: 'товары каталог catalog' },
     { title: 'Избранное', icon: 'heart', href: 'catalog.html?favorites=1', keys: 'избранное любимые favorites' },
+    { title: 'Корзина', icon: 'cart', href: 'cart.html', keys: 'корзина покупки заказ cart basket' },
     { title: 'Оформить заявку', icon: 'clipboard', href: 'order.html', keys: 'заказ заявка order' },
     { title: 'Контакты', icon: 'phone', href: 'contacts.html', keys: 'телефон адрес почта contacts' },
   ];
@@ -273,6 +274,7 @@
     ['KeyH', 'H', 'index.html', 'Главная'],
     ['KeyC', 'C', 'catalog.html', 'Каталог'],
     ['KeyF', 'F', 'catalog.html?favorites=1', 'Избранное'],
+    ['KeyB', 'B', 'cart.html', 'Корзина'],
     ['KeyO', 'O', 'order.html', 'Оформить заявку'],
     ['KeyK', 'K', 'contacts.html', 'Контакты'],
   ];

@@ -15,6 +15,7 @@
   <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/select.js" defer></script>
   <script src="js/features.js" defer></script>
 </head>
 <body>
@@ -25,6 +26,7 @@
       <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
       <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
+      <a class="site-header__icon site-header__cart" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span><span class="visually-hidden">Корзина</span><span class="cart-count" hidden></span></a>
     </div>
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
       <div class="site-nav__head">
@@ -36,6 +38,7 @@
         <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
         <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
         <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span>Корзина<span class="cart-count" hidden></span></a></li>
         <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
         <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
       </ul>
@@ -98,13 +101,30 @@
         <ul class="products-grid" data-popular data-reveal></ul>
       </section>
 
-      <section class="section card js-check" aria-labelledby="js-check-title">
-        <div>
-          <h2 id="js-check-title">Проверка JavaScript</h2>
-          <p class="section__lead">Учебный блок практики 15: товар недели из <code>js/data.js</code>, обработанный функциями из <code>js/main.js</code> и выведенный через <code>textContent</code>.</p>
+      <section class="section card deal" id="deal" aria-labelledby="deal-title">
+        <div class="deal__media" id="deal-media">
+          <span class="deal__badge">Товар недели</span>
         </div>
-        <p class="js-check__message js-message" role="status">JavaScript пока не выполнился.</p>
-        <pre class="product-output"></pre>
+        <div class="deal__body">
+          <p class="deal__eyebrow">Товар недели<span aria-hidden="true"> · </span><span id="deal-category"></span></p>
+          <h2 class="deal__title" id="deal-title">Товар недели</h2>
+          <p class="deal__summary product-output"></p>
+          <div class="deal__price-row">
+            <p class="deal__price" id="deal-price"></p>
+            <s class="deal__old-price" id="deal-old-price"></s>
+          </div>
+          <p class="deal__discount" id="deal-discount"></p>
+          <ul class="deal__facts">
+            <li class="tag" id="deal-status"></li>
+            <li class="tag" id="deal-rating"><span class="ico ico-star" aria-hidden="true"></span></li>
+            <li class="tag tag--accent" id="deal-good" hidden>Выгодное предложение</li>
+          </ul>
+          <div class="deal__actions">
+            <button class="button button--primary button--lg" type="button" id="deal-cart"><span class="ico ico-cart" aria-hidden="true"></span>В корзину</button>
+            <a class="button button--secondary button--lg" id="deal-link" href="catalog.html">Подробнее</a>
+          </div>
+          <p class="deal__note js-message" role="status">JavaScript пока не выполнился.</p>
+        </div>
       </section>
 
       <section class="section faq" id="faq" aria-labelledby="faq-title">

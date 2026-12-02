@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Корзина Орбита Маркет: выбранные товары, количество, сумма заказа и оформление.">
+  <meta name="theme-color" content="#0A1A34">
+  <title>Корзина — Орбита Маркет</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/features.css">
+  <!-- Apply the theme before first paint so the page doesn't flash a light background -->
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/features.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
+      <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
+      <a class="site-header__icon site-header__cart" href="cart.html" aria-current="page"><span class="ico ico-cart" aria-hidden="true"></span><span class="visually-hidden">Корзина</span><span class="cart-count" hidden></span></a>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__head">
+        <span class="logo">Меню</span>
+        <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
+      </div>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
+        <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page"><span class="ico ico-cart" aria-hidden="true"></span>Корзина<span class="cart-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
+      </ul>
+      <p class="site-nav__group" id="nav-home-sections">На главной</p>
+      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
+        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
+        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
+      </ul>
+      <div class="site-nav__rail">
+        <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
+        <button class="rail-button" type="button" data-hotkeys><span class="ico ico-keyboard" aria-hidden="true"></span>Горячие клавиши</button>
+      </div>
+    </nav>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <div class="page">
+    <main class="content content--dynamic" id="main" tabindex="-1">
+      <div class="page-head">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Корзина</span></li>
+          </ol>
+        </nav>
+        <h1>Корзина</h1>
+        <p class="page-head__lead" id="cart-lead" aria-live="polite">Загрузка корзины…</p>
+      </div>
+
+      <div class="cart-layout" id="cart-layout" hidden>
+        <section class="card cart-list-card" aria-labelledby="cart-list-title">
+          <div class="cart-list-card__head">
+            <h2 class="cart-list-card__title" id="cart-list-title">Товары</h2>
+            <button class="button button--secondary cart-clear" type="button" id="cart-clear"><span class="ico ico-trash" aria-hidden="true"></span>Очистить корзину</button>
+          </div>
+          <ul class="cart-list" id="cart-list"></ul>
+        </section>
+
+        <aside class="card cart-summary" aria-labelledby="cart-summary-title">
+          <h2 class="cart-summary__title" id="cart-summary-title">Ваш заказ</h2>
+          <dl class="cart-summary__rows">
+            <div class="cart-summary__row"><dt>Товаров</dt><dd id="cart-count"></dd></div>
+            <div class="cart-summary__row"><dt>Без скидки</dt><dd id="cart-full"></dd></div>
+            <div class="cart-summary__row cart-summary__row--saving"><dt>Скидка</dt><dd id="cart-saving"></dd></div>
+            <div class="cart-summary__row cart-summary__row--total"><dt>Итого</dt><dd id="cart-total"></dd></div>
+          </dl>
+
+          <form class="order-form cart-form" id="cart-form" action="#" method="post" novalidate data-validate data-success="Заказ оформлен! Менеджер позвонит, чтобы подтвердить доставку.">
+            <input type="hidden" name="items" id="cart-items">
+            <div class="order-form__field">
+              <label class="order-form__label" for="cart-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="cart-name" name="name" type="text" minlength="2" autocomplete="given-name" required>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="cart-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="cart-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" autocomplete="tel" maxlength="18" required>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__agreement" for="cart-agreement">
+                <input class="order-form__checkbox" id="cart-agreement" name="agreement" type="checkbox" required>
+                <span>Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+            <button class="button button--primary button--lg cart-form__submit" type="submit">Оформить заказ</button>
+          </form>
+        </aside>
+      </div>
+
+      <section class="card empty-state cart-empty" id="cart-empty" hidden aria-labelledby="cart-empty-title">
+        <span class="cart-empty__icon"><span class="ico ico-cart" aria-hidden="true"></span></span>
+        <h2 id="cart-empty-title">В корзине пока пусто</h2>
+        <p>Добавьте товары из каталога кнопкой «В корзину» — они сохранятся, даже если закрыть вкладку.</p>
+        <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
+          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
+        </div>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="site-footer__title">Связаться</h2>
+          <ul class="site-footer__list">
+            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          </ul>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <p class="success-message" id="success-message" role="status" aria-live="polite" hidden><span class="ico ico-check" aria-hidden="true"></span><span class="success-message__text">Готово!</span></p>
+</body>
+</html>

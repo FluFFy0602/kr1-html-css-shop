@@ -8,7 +8,8 @@
   <title>Каталог — Орбита Маркет</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="images/products/nova-pro-max-480.webp 480w, images/products/nova-pro-max-800.webp 800w" imagesizes="(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)">  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="images/products/nova-pro-max-480.webp 480w, images/products/nova-pro-max-800.webp 800w" imagesizes="(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/features.css">
   <!-- Apply the theme before first paint so the page doesn't flash a light background -->
@@ -16,6 +17,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/select.js" defer></script>
   <script src="js/features.js" defer></script>
 </head>
 <body>
@@ -26,6 +28,7 @@
       <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
       <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
+      <a class="site-header__icon site-header__cart" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span><span class="visually-hidden">Корзина</span><span class="cart-count" hidden></span></a>
     </div>
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
       <div class="site-nav__head">
@@ -37,6 +40,7 @@
         <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
         <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
         <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
+        <li><a class="site-nav__link" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span>Корзина<span class="cart-count" hidden></span></a></li>
         <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
         <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
       </ul>
@@ -103,6 +107,11 @@
         </aside>
 
         <section class="catalog-products" aria-labelledby="catalog-list-title">
+          <div class="catalog-search" role="search">
+            <label class="visually-hidden" for="catalog-search">Поиск по каталогу</label>
+            <span class="ico ico-search" aria-hidden="true"></span>
+            <input class="order-form__input catalog-search__input" id="catalog-search" name="q" type="search" placeholder="Поиск: Nova, наушники, ноутбук…" autocomplete="off" enterkeyhint="search">
+          </div>
           <div class="catalog-products__head">
             <div>
               <h2 class="catalog-products__title" id="catalog-list-title">Список товаров</h2>
