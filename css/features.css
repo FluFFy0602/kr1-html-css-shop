@@ -29,6 +29,10 @@ kbd {
   white-space: nowrap;
 }
 kbd + kbd { margin-left: 4px; }
+/* Search button hint: ⌘ on Mac, Ctrl elsewhere. The .mac class is set by the inline script
+   in <head> before first paint, so the hint never changes width after the page loads. */
+.mod-key--mac, .mac .mod-key--pc { display: none; }
+.mac .mod-key--mac { display: inline; }
 .site-nav__search kbd { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: var(--sider-text); }
 
 /* ---------- Search and help dialogs (<dialog>, created by features.js) ---------- */

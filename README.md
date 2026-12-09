@@ -40,7 +40,7 @@ kr1-html-css-shop/
 ├── cart.html            корзина: количество, сумма, скидка, оформление заказа
 ├── order.html           оформление заявки (order.html?product=tab-10 — с выбранным товаром)
 ├── about.html           о магазине: кто мы, как получить заказ, принципы, цифры
-├── contacts.html        контакты, карта пункта выдачи (Яндекс Карты) и форма обратной связи
+├── contacts.html        контакты, карта пункта выдачи (OpenStreetMap) и форма обратной связи
 ├── css/
 │   ├── style.css        базовые стили для телефона (Mobile First), переменные, тёмная тема
 │   ├── responsive.css   медиазапросы min-width: 480 / 600 / 768 / 1024 / 1280 px
@@ -339,8 +339,11 @@ title.append(link);
     панель в правом верхнем углу). Подвал: слоган и описание магазина, разделы и блок «Связаться»
     с иконками — пункт выдачи, телефон, когда связаться, режим работы, почта.
 11. **Страница «О магазине»** (`about.html`): кто мы, как получить заказ, принципы, цифры.
-12. **Карта пункта выдачи** на странице «Контакты»: виджет Яндекс Карт с меткой (загружается
-    лениво, `loading="lazy"`) и кнопка «Построить маршрут».
+12. **Карта пункта выдачи** на странице «Контакты»: карта OpenStreetMap с меткой (загружается
+    лениво, `loading="lazy"`) и кнопка «Построить маршрут» (открывает маршрут в Яндекс Картах). Виджет Яндекс Карт
+    не подошёл: Firefox и блокировщики рекламы режут его как трекер, и карта оставалась пустой.
+13. **Подсказка ⌘K / Ctrl K** в кнопке поиска выбирается ещё в `<head>` (класс `mac` у `<html>`),
+    поэтому при переходе между страницами кнопка не меняет ширину.
 
 ### Как проверить
 
@@ -378,4 +381,4 @@ HTML, CSS (Flexbox, Grid, медиазапросы, CSS-переменные, Б
 Фото товаров — [Unsplash](https://unsplash.com) (Unsplash License): Vojtech Bruzek, Revendo,
 Georgiy Lyamin, Erick Cerritos, Back2Gaming, Giorgio Trovato, TheRegisti, C D-X, Aaina Sharma,
 Lynda Sanchez, Simon Daoudi, Andrey Matveev, Yucel M, Auguras Pipiras, s w, Christopher Gower.
-Шрифт Golos Text — SIL Open Font License 1.1. Карта — виджет Яндекс Карт.
+Шрифт Golos Text — SIL Open Font License 1.1. Карта — © участники [OpenStreetMap](https://www.openstreetmap.org/copyright).

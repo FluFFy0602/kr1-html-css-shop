@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/features.css">
   <!-- Apply the theme before first paint so the page doesn't flash a light background -->
-  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js')})(document.documentElement)</script>
+  <script>(function(d){var t;try{t=localStorage.getItem('orbita-theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));d.classList.add('js');if(/Mac|iPhone|iPad/.test(navigator.platform))d.classList.add('mac')})(document.documentElement)</script>
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/order.js" defer></script>
@@ -38,7 +38,7 @@
         <span class="logo">Меню</span>
         <button class="site-header__icon" type="button" data-nav-close aria-label="Закрыть меню"><span class="ico ico-close" aria-hidden="true"></span></button>
       </div>
-      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <button class="site-nav__search" type="button" data-palette><span class="ico ico-search" aria-hidden="true"></span><span>Поиск</span><kbd data-mod-key><span class="mod-key--pc">Ctrl</span><span class="mod-key--mac">⌘</span></kbd><kbd>K</kbd></button>
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
         <li><a class="site-nav__link" href="catalog.html"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
