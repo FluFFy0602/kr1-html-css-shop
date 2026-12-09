@@ -129,7 +129,8 @@ function createPicture(item, { className, sizes, eager = false, large = false })
   img.className = className;
   img.width = widths[0];
   img.height = Math.round(widths[0] * 10 / 16);
-  img.alt = item.title;
+  // Detailed photo description from data.js; the demo "product of the week" object borrows it by id
+  img.alt = item.alt || findProduct(item.id)?.alt || item.title;
   img.decoding = 'async';
   if (eager) {
     img.fetchPriority = 'high';
