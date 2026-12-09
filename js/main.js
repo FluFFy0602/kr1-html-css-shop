@@ -146,7 +146,7 @@ function createPicture(item, { className, sizes, eager = false, large = false })
   return picture;
 }
 
-const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)';
+const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(50vw - 24px)';
 
 function createProductCard(item, { eager = false } = {}) {
   const card = el('article', 'product-card');
