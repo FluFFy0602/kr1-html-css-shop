@@ -52,6 +52,7 @@ kr1-html-css-shop/
 ├── images/              логотип, hero и фото товаров (JPEG + WebP, 480/800/1200 px)
 ├── fonts/               Golos Text (SIL Open Font License 1.1)
 ├── lighthouse/          отчёты Lighthouse
+├── go/                  функции практики 15 на Go с выводом в терминал
 └── scripts/             вспомогательный скрипт выгрузки товаров в JSON
 ```
 
@@ -127,6 +128,16 @@ Performance, Accessibility, Best Practices и SEO — **100 / 100 / 100 / 100**.
   (`.product-output` — описание товара, `.js-message` — «JavaScript подключён корректно»);
 - скрипты подключены через `defer`, `data.js` — раньше `main.js`;
 - арифметика (скидка), сравнения и логические операторы (`isGoodDeal`).
+
+**Те же функции на Go** (папка `go/`): структура `Product`, функции `FormatPrice`,
+`CalculateDiscount`, `CalculateFinalPrice`, `GetProductStatus`, `CreateProductSummary`
+и `IsGoodDeal`. Программа выводит в терминал товар недели, результаты функций и краткие
+описания нескольких товаров. Нужен Go 1.22 или новее; запуск из корня репозитория:
+
+```sh
+go -C go run .    # вывести результаты в терминал
+go -C go test .   # проверить функции тестами
+```
 
 **Безопасный вывод.** Все данные — из массива, формы, `localStorage` или JSON — выводятся
 через `textContent` и `createElement`, а не через `innerHTML`. `innerHTML` разбирает строку
