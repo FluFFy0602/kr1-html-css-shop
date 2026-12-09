@@ -435,7 +435,8 @@ code {
 [data-theme="dark"] .theme-label--dark { display: inline; }
 [data-theme="dark"] .ico-theme-dark { display: inline-block; }
 
-/* Backdrop behind the open menu */
+/* Backdrop behind the open menu. It lives inside .site-header: the sticky header is its own
+   stacking context (z-index 200), so a backdrop outside it would cover the menu panel too. */
 .nav-overlay {
   position: fixed;
   inset: 0;
