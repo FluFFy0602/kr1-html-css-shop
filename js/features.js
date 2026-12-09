@@ -83,13 +83,15 @@
     { title: 'Избранное', icon: 'heart', href: 'catalog.html?favorites=1', keys: 'избранное любимые favorites' },
     { title: 'Корзина', icon: 'cart', href: 'cart.html', keys: 'корзина покупки заказ cart basket' },
     { title: 'Оформить заявку', icon: 'clipboard', href: 'order.html', keys: 'заказ заявка order' },
-    { title: 'Контакты', icon: 'phone', href: 'contacts.html', keys: 'телефон адрес почта contacts' },
+    { title: 'О магазине', icon: 'info', href: 'about.html', keys: 'о магазине компания гарантия about' },
+    { title: 'Контакты', icon: 'phone', href: 'contacts.html', keys: 'телефон адрес почта карта пункт выдачи contacts' },
   ];
   const SECTIONS = [
     { title: 'Преимущества', sub: 'Главная', icon: 'shield', href: 'index.html#advantages' },
     { title: 'Популярные товары', sub: 'Главная', icon: 'star', href: 'index.html#popular' },
     { title: 'Частые вопросы', sub: 'Главная', icon: 'help', href: 'index.html#faq', keys: 'faq вопросы помощь' },
     { title: 'Отзывы', sub: 'Главная', icon: 'chat', href: 'index.html#reviews' },
+    { title: 'Карта пункта выдачи', sub: 'Контакты', icon: 'pin', href: 'contacts.html#map', keys: 'карта адрес как добраться' },
     { title: 'Обратная связь', sub: 'Контакты', icon: 'mail', href: 'contacts.html#feedback' },
   ];
 
@@ -276,6 +278,7 @@
     ['KeyF', 'F', 'catalog.html?favorites=1', 'Избранное'],
     ['KeyB', 'B', 'cart.html', 'Корзина'],
     ['KeyO', 'O', 'order.html', 'Оформить заявку'],
+    ['KeyA', 'A', 'about.html', 'О магазине'],
     ['KeyK', 'K', 'contacts.html', 'Контакты'],
   ];
 

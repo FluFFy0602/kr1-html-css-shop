@@ -28,7 +28,10 @@
       <button class="site-header__icon" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span class="ico ico-menu" aria-hidden="true"></span></button>
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="30">Орбита <span class="logo__accent">Маркет</span></a>
       <button class="site-header__icon" type="button" data-palette aria-label="Поиск по магазину"><span class="ico ico-search" aria-hidden="true"></span></button>
-      <a class="site-header__icon site-header__cart" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span><span class="visually-hidden">Корзина</span><span class="cart-count" hidden></span></a>
+      <div class="site-header__actions">
+        <a class="site-header__icon site-header__fav" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span><span class="visually-hidden">Избранное</span><span class="fav-count" hidden></span></a>
+        <a class="site-header__icon site-header__cart" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span><span class="visually-hidden">Корзина</span><span class="cart-count" hidden></span></a>
+      </div>
     </div>
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
       <div class="site-nav__head">
@@ -39,17 +42,8 @@
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="index.html"><span class="ico ico-home" aria-hidden="true"></span>Главная</a></li>
         <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page"><span class="ico ico-grid" aria-hidden="true"></span>Каталог</a></li>
-        <li><a class="site-nav__link" href="catalog.html?favorites=1"><span class="ico ico-heart" aria-hidden="true"></span>Избранное<span class="fav-count" hidden></span></a></li>
-        <li><a class="site-nav__link" href="cart.html"><span class="ico ico-cart" aria-hidden="true"></span>Корзина<span class="cart-count" hidden></span></a></li>
-        <li><a class="site-nav__link" href="order.html"><span class="ico ico-clipboard" aria-hidden="true"></span>Оформить заявку</a></li>
+        <li><a class="site-nav__link" href="about.html"><span class="ico ico-info" aria-hidden="true"></span>О магазине</a></li>
         <li><a class="site-nav__link" href="contacts.html"><span class="ico ico-phone" aria-hidden="true"></span>Контакты</a></li>
-      </ul>
-      <p class="site-nav__group" id="nav-home-sections">На главной</p>
-      <ul class="site-nav__list site-nav__list--sub" aria-labelledby="nav-home-sections">
-        <li><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-        <li><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-        <li><a class="site-nav__link" href="index.html#faq">Частые вопросы</a></li>
-        <li><a class="site-nav__link" href="index.html#reviews">Отзывы</a></li>
       </ul>
       <div class="site-nav__rail">
         <button class="rail-button" type="button" data-theme-toggle><span class="ico ico-theme-light" aria-hidden="true"></span><span class="ico ico-theme-dark" aria-hidden="true"></span><span class="theme-label--light">Тёмная тема</span><span class="theme-label--dark">Светлая тема</span></button>
@@ -137,26 +131,30 @@
       <div class="site-footer__inner">
         <div>
           <p class="site-footer__brand"><img src="images/favicon.svg" alt="" width="32" height="32">Орбита Маркет</p>
-          <p>Учебный интернет-магазин электроники. Дисциплина «Фронтенд и бэкенд разработка».</p>
+          <p class="site-footer__slogan">Гаджеты, которые работают на вас</p>
+          <p>Смартфоны, ноутбуки, планшеты, наушники и аксессуары с официальной гарантией. Оформите заказ на сайте и заберите его в пункте выдачи.</p>
         </div>
         <nav aria-labelledby="footer-nav-title">
           <h2 class="site-footer__title" id="footer-nav-title">Разделы</h2>
           <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
             <li><a href="catalog.html">Каталог</a></li>
-            <li><a href="order.html">Оформить заявку</a></li>
+            <li><a href="about.html">О магазине</a></li>
             <li><a href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
         <div>
           <h2 class="site-footer__title">Связаться</h2>
-          <ul class="site-footer__list">
-            <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
-            <li><a href="mailto:info@example.com">info@example.com</a></li>
-            <li><button class="site-footer__link-button" type="button" data-hotkeys>Горячие клавиши</button></li>
+          <ul class="site-footer__contacts">
+            <li><span class="ico ico-pin" aria-hidden="true"></span><span><span class="site-footer__label">Пункт выдачи</span><a href="contacts.html#map">Москва, проспект Вернадского, 78</a></span></li>
+            <li><span class="ico ico-phone" aria-hidden="true"></span><span><span class="site-footer__label">Телефон</span><a href="tel:+74956482715">+7 (495) 648-27-15</a></span></li>
+            <li><span class="ico ico-chat" aria-hidden="true"></span><span><span class="site-footer__label">Когда связаться</span>Ежедневно, 9:00–21:00</span></li>
+            <li><span class="ico ico-clock" aria-hidden="true"></span><span><span class="site-footer__label">Режим работы</span>Пн–Сб 10:00–20:00, Вс 11:00–18:00</span></li>
+            <li><span class="ico ico-mail" aria-hidden="true"></span><span><span class="site-footer__label">Почта</span><a href="mailto:info@orbita-market.ru">info@orbita-market.ru</a></span></li>
           </ul>
         </div>
         <div class="site-footer__bottom">
-          <p>&copy; 2026 Орбита Маркет. Учебный проект, данные вымышленные.</p>
+          <p>&copy; 2026 Орбита Маркет</p>
           <p>Фото: <a href="https://unsplash.com">Unsplash</a></p>
         </div>
       </div>

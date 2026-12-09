@@ -273,8 +273,11 @@ kbd + kbd { margin-left: 4px; }
 }
 .cart-count[hidden] { display: none; }
 .site-nav__link .cart-count { margin-left: auto; }
-.site-header__cart { position: relative; text-decoration: none; }
-.site-header__cart .cart-count { position: absolute; top: 3px; right: 1px; min-width: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; }
+.site-header__actions { display: flex; gap: 2px; }
+.site-header__cart,
+.site-header__fav { position: relative; text-decoration: none; }
+.site-header__cart .cart-count,
+.site-header__fav .fav-count { position: absolute; top: 3px; right: 1px; min-width: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; }
 .site-header__cart[aria-current="page"] { background: rgba(255, 255, 255, 0.08); }
 
 .button.is-popping .ico { animation: favPop 0.35s ease-out; }
