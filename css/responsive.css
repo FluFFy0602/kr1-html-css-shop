@@ -3,8 +3,7 @@
    the base rules there target phones, and here min-width queries
    add enhancements for larger screens.
    Breakpoints: 480px — large phone, 600px — tables and forms,
-   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop,
-   1440px — wide desktop.
+   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop.
    ========================================================================== */
 
 /* ---------- 480px: large phone ---------- */
@@ -135,9 +134,4 @@
 @media (min-width: 1280px) {
   .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr 1fr; padding: 48px; }
-}
-
-/* ---------- 1440px: wide desktop — contact cards fit in one row ---------- */
-@media (min-width: 1440px) {
-  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
