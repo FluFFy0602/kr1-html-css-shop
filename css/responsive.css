@@ -3,7 +3,8 @@
    the base rules there target phones, and here min-width queries
    add enhancements for larger screens.
    Breakpoints: 480px — large phone, 600px — tables and forms,
-   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop.
+   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop,
+   1440px — wide desktop.
    ========================================================================== */
 
 /* ---------- 480px: large phone ---------- */
@@ -51,7 +52,9 @@
   .order-summary { position: sticky; top: calc(var(--header-h) + var(--space-md)); }
   .feedback-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
-  .site-footer__inner { grid-template-columns: 2fr 1fr 1fr; }
+  .site-footer__inner { grid-template-columns: 1.4fr 1fr 1.4fr; }
+  .map-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .about-cta { grid-template-columns: minmax(0, 1fr) auto; }
   .site-footer__bottom { grid-column: 1 / -1; }
   .success-message { bottom: var(--space-xl); }
 }
@@ -72,6 +75,19 @@
   .site-header__bar { height: auto; padding: 18px 16px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .site-header__icon { display: none; }
 
+  /* Favorites and cart leave the sidebar: a floating toolbar in the top-right corner */
+  .site-header__actions {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+    z-index: 1;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--sider-bg);
+    box-shadow: 0 6px 20px rgba(10, 26, 52, 0.18);
+  }
+  .site-header__actions .site-header__icon { display: inline-flex; }
+
   .site-nav,
   .js .site-nav {
     position: static;
@@ -91,7 +107,7 @@
   .nav-open { overflow: visible; }
 
   .page { min-height: 100vh; margin-left: var(--sider-w); }
-  .content { padding-top: var(--space-xl); }
+  .content { padding-top: 84px; }
 
   .hero { padding: 40px; }
   .hero__title { font-size: 40px; }
@@ -99,7 +115,6 @@
   .advantages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .adv-card { flex-direction: column; }
   .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .faq__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 
   /* Catalog: sticky filter on the left, product grid on the right */
@@ -120,4 +135,9 @@
 @media (min-width: 1280px) {
   .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr 1fr; padding: 48px; }
+}
+
+/* ---------- 1440px: wide desktop — contact cards fit in one row ---------- */
+@media (min-width: 1440px) {
+  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
