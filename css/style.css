@@ -991,8 +991,11 @@ code {
   border-top: 1px solid var(--border);
   text-align: center;
 }
-/* Phones: leave room under the copyright for the floating "back to top" button */
+/* Phones: the footer is one column — brand block centred, and room left under the copyright
+   for the floating "back to top" button */
 @media (max-width: 767px) {
+  .site-footer__inner > :first-child { text-align: center; }
+  .site-footer__brand { justify-content: center; }
   .site-footer__bottom { padding-bottom: 64px; }
 }
 .site-footer__bottom p { margin: 0; }
