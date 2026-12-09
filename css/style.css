@@ -569,9 +569,10 @@ code {
 .stat__label { display: block; margin-top: 4px; color: var(--text-2); font-size: 14px; }
 
 /* ---------- Product cards ---------- */
+/* Phones too: a two-column grid (cards get compact below 600px, see the end of this block) */
 .products-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
@@ -643,6 +644,23 @@ code {
 
 .product-card--unavailable .product-card__image { filter: grayscale(1); opacity: 0.75; }
 .product-card--unavailable .product-card__price { color: var(--text-2); }
+
+/* Narrow phones: two cards per row, so the card is compact — the short description is
+   hidden (it is on the product page), smaller type, buttons and favorite icon */
+@media (max-width: 599px) {
+  .products-grid { gap: var(--space-sm); }
+  .product-card__body { padding: 12px; }
+  .product-card__meta { flex-wrap: wrap; gap: 2px 8px; }
+  .product-card__category { font-size: 12px; }
+  .product-card__title { margin-bottom: var(--space-xs); font-size: 15px; line-height: 1.3; }
+  .product-card__description { display: none; }
+  .product-card__footer { gap: var(--space-xs); }
+  .product-card__price { font-size: 17px; white-space: normal; }
+  .product-card__old-price { display: block; margin-left: 0; font-size: 13px; }
+  .product-card__badge { top: 8px; left: 8px; padding: 1px 8px; font-size: 11px; }
+  .product-card .button { min-height: 38px; padding: 8px 6px; gap: 6px; font-size: 13px; }
+  .product-card .fav-button { width: 36px; height: 36px; top: 6px; right: 6px; font-size: 17px; }
+}
 
 .rating { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
 .rating .ico { color: var(--star); }
@@ -994,6 +1012,12 @@ code {
 /* Phones: the footer is one column — brand block centred, and room left under the copyright
    for the floating "back to top" button */
 @media (max-width: 767px) {
+  /* "Разделы" and "Связаться" side by side; brand block and copyright span both columns */
+  .site-footer__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--space-md); }
+  .site-footer__inner > :first-child,
+  .site-footer__bottom { grid-column: 1 / -1; }
+  .site-footer__list { grid-template-columns: minmax(0, 1fr); }
+  .site-footer__contacts { gap: 10px; overflow-wrap: anywhere; }
   .site-footer__inner > :first-child { text-align: center; }
   .site-footer__brand { justify-content: center; }
   .site-footer__bottom { padding-bottom: 64px; }
