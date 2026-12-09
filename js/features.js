@@ -341,9 +341,6 @@
     else if (event.target.closest('[data-hotkeys]')) { event.preventDefault(); showHotkeys(); }
   });
 
-  // Search button hint: ⌘K on Mac, Ctrl K elsewhere
-  document.querySelectorAll('[data-mod-key]').forEach((kbd) => { kbd.textContent = isMac ? '⌘' : 'Ctrl'; });
-
   /* ================= 4. Scroll animations and counters ================= */
   function setupReveal() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
